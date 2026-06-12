@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>History</title>
+</head>
+
+<body>
+
+<h1>Order History</h1>
+
+<a href="/foods/menu">Home</a>
+
+<hr>
+
+{% for item in orders %}
+
+<div>
+
+    <h3>{{ item.food_name }}</h3>
+
+    <p>Price: ₹{{ item.price }}</p>
+
+    <p>Quantity: {{ item.quantity }}</p>
+
+</div>
+
+<hr>
+
+{% endfor %}
+
+</body>
+</html>

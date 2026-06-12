@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>UPI Payment</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="box">
+
+<form action="/foods/success" method="post">
+
+<h1>Select Payment</h1>
+
+<img src="/static/qr.png" width="250">
+
+<h2>Details</h2>
+
+<p>
+    Name: {{username}}
+</p>
+
+<p>
+    Mobile: {{mobile}}
+</p>
+
+<h2>Payment app</h2>
+
+<select name="payment_app">
+
+    <option>PhonePe</option>
+
+    <option>Google Pay</option>
+
+    <option>Paytm</option>
+
+</select>
+
+<br><br>
+
+<input type="hidden" name="username" value="{{username}}">
+
+<input type="hidden" name="mobile" value="{{mobile}}">
+
+<input type="hidden" name="amount" value="{{amount}}">
+
+<p><b>Total Amount :</b> ₹{{amount}}</p>
+
+<button type="submit">Pay Now</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

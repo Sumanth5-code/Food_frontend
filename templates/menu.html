@@ -1,0 +1,203 @@
+<!-- <!DOCTYPE html>
+<html>
+<head>
+    <title>Menu</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<nav>
+
+<a href="/foods/menu">Home</a>
+
+<a href="/foods/cart">Cart</a>
+
+<a href="/foods/logout">Logout</a>
+<a href="/foods/favorites">Favorites</a>
+
+<a href="/foods/history">History</a>
+</nav>
+
+<form method="get" action="/foods/menu">
+
+   <input type="text"
+name="search"
+placeholder="Search Food"
+value="{{search}}">
+    <button type="submit">
+        Search
+    </button>
+
+</form>
+
+
+<h1 class="title">Food Menu</h1>
+
+<div class="container">
+
+{% for food in foods %}
+
+<div class="card">
+    <img src="/static/{{food.image}}" width="200">
+    <h2>{{food.name}}</h2>
+
+    <p>Price: ₹{{food.price}}</p>
+
+    <a href="/foods/add/{{food.id}}">
+        <button>
+            Order Now
+        </button>
+    </a>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+<br>
+
+<a href="/foods/cart">
+    <button>
+        Go To Cart
+    </button>
+</a>
+
+
+
+<a href="/foods/logout">
+
+<button>
+Logout
+</button>
+
+</a>
+
+</body>
+</html> -->
+
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Menu</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<nav>
+
+<a href="/foods/menu">Home</a>
+
+<a href="/foods/cart">Cart</a>
+
+<a href="/foods/favorites">Favorites</a>
+
+<a href="/foods/history">History</a>
+
+<a href="/foods/logout">Logout</a>
+
+</nav>
+
+
+<form method="get" action="/foods/menu">
+
+    <input
+        type="text"
+        name="search"
+        placeholder="Search Food"
+        value="{{search}}"
+    >
+
+    <button type="submit">
+        Search
+    </button>
+
+</form>
+
+
+<h1 class="title">Food Menu</h1>
+
+
+<div class="container">
+
+{% for food in foods %}
+
+<div class="card">
+
+    <img src="/static/{{food.image}}" width="200">
+
+    <h2>{{food.name}}</h2>
+
+    <p>Price: ₹{{food.price}}</p>
+
+    
+    <a href="/foods/add/{{food.id}}">
+
+        <button>
+            Order Now
+        </button>
+
+    </a>
+
+
+    <br><br>
+
+
+    <form action="/foods/add_favorite" method="post">
+
+        <input
+            type="hidden"
+            name="food_name"
+            value="{{food.name}}"
+        >
+
+        <input
+            type="hidden"
+            name="price"
+            value="{{food.price}}"
+        >
+
+        <input
+            type="hidden"
+            name="image"
+            value="{{food.image}}"
+        >
+
+        <button type="submit">
+            ❤️ Favorite
+        </button>
+
+    </form>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+
+<br>
+
+
+<a href="/foods/cart">
+
+    <button>
+        Go To Cart
+    </button>
+
+</a>
+
+
+<a href="/foods/logout">
+
+    <button>
+        Logout
+    </button>
+
+</a>
+
+</body>
+</html>

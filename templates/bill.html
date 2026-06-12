@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bill</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="bill">
+
+<h1>Final Bill</h1>
+
+{% for item in cart %}
+
+<p>
+{{item.name}} - ₹{{item.price}}
+</p>
+
+{% endfor %}
+
+<hr>
+
+<h3>Total : ₹{{total}}</h3>
+
+<h3>GST : ₹{{gst}}</h3>
+
+<h2>Final Amount : ₹{{final}}</h2>
+
+<br>
+
+<a href="/foods/payment">
+
+    <button>
+        Proceed To Payment
+    </button>
+
+</a>
+
+</div>
+
+</body>
+</html>

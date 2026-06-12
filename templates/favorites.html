@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Favorites</title>
+</head>
+
+<body>
+
+<h1>Your Favorites</h1>
+
+<a href="/foods/menu">Home</a>
+
+<hr>
+
+{% for item in favorites %}
+
+<div>
+
+    <img src="/static/{{ item.image }}" width="120">
+
+    <h3>{{ item.food_name }}</h3>
+
+    <p>₹{{ item.price }}</p>
+
+</div>
+
+<hr>
+
+{% endfor %}
+
+</body>
+</html>
